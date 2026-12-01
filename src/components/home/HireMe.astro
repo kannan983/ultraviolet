@@ -1,0 +1,292 @@
+---
+import { getCollection } from 'astro:content';
+
+// Flip to false to hide the "open to roles" line (e.g. once you've accepted an offer).
+const OPEN_TO_ROLES = true;
+
+const stats = [
+  { value: '93%', label: 'faster deployments', note: '45–60 min → 3–15 min' },
+  { value: '20', label: 'production apps', note: 'moved to CI/CD + monitoring' },
+  { value: '15+', label: 'security assessments', note: 'web apps & APIs' },
+];
+
+const featured = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<div class="story-section hire-section">
+  <div class="content-wrapper">
+    <div class="hire">
+      {OPEN_TO_ROLES && (
+        <p class="status">
+          <span class="dot" aria-hidden="true"></span>
+          open to DevSecOps &amp; DevOps roles · Dubai, UAE
+        </p>
+      )}
+
+      <h2 class="hire-title">I build the pipeline <span class="and">and</span> the guardrails.</h2>
+      <p class="hire-sub">
+        CI/CD from scratch, legacy apps into containers, security scanning that actually runs on every build.
+      </p>
+
+      <div class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+            <span class="stat-note">{s.note}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="hire-actions">
+        <a href="/Kannan_CV.pdf" class="btn-cv" download="Kannan_Giridharan_DevSecOps_Resume.pdf">./download_cv.pdf</a>
+        <a href="/projects" class="btn-ghost">ls -la projects</a>
+        <a href="mailto:kannan@kannan.sh" class="btn-ghost">mail kannan@kannan.sh</a>
+      </div>
+
+      {featured.length > 0 && (
+        <div class="featured">
+          <p class="featured-label">featured work</p>
+          <div class="featured-grid">
+            {featured.map((p) => (
+              <a href={`/projects/${p.slug}`} class="feat">
+                <span class="feat-cat">{p.data.category}</span>
+                <span class="feat-title">{p.data.title}</span>
+                <span class="feat-desc">{p.data.description}</span>
+                <span class="feat-tags">{p.data.tags.slice(0, 3).join(' · ')}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* same layout as the other hero sections (their styles are scoped to Hero.astro) */
+  .hire-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0;
+    background: #0d0d12;
+  }
+
+  .content-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .content-wrapper {
+      padding: 1.5rem;
+    }
+  }
+
+  .hire {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgb(var(--teal-rgb) / 0.35);
+    border-radius: 999px;
+    background: rgb(var(--teal-rgb) / 0.08);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgb(34 197 94 / 0.15);
+  }
+
+  .hire-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .and {
+    color: var(--teal);
+  }
+
+  .hire-sub {
+    max-width: 640px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #888;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .stat-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    color: #ddd;
+    font-weight: 600;
+  }
+
+  .stat-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #666;
+  }
+
+  .hire-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn-cv,
+  .btn-ghost {
+    padding: 0.8rem 1.25rem;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-cv {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 100%);
+    color: #fff;
+  }
+
+  .btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ccc;
+  }
+
+  .btn-cv:hover,
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+  }
+
+  .featured-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .feat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .feat:hover {
+    border-color: rgb(var(--teal-rgb) / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .feat-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--violet);
+  }
+
+  .feat-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .feat-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #888;
+  }
+
+  .feat-tags {
+    margin-top: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #666;
+  }
+
+  :global(html.light) .hire-section {
+    background: var(--paper);
+  }
+
+  :global(html.light) .hire-title,
+  :global(html.light) .feat-title,
+  :global(html.light) .stat-label {
+    color: var(--ink);
+  }
+
+  :global(html.light) .hire-sub,
+  :global(html.light) .feat-desc,
+  :global(html.light) .stat-note,
+  :global(html.light) .feat-tags {
+    color: var(--muted);
+  }
+
+  :global(html.light) .stat,
+  :global(html.light) .feat {
+    background: var(--card);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  :global(html.light) .btn-ghost {
+    border-color: var(--line);
+    background: var(--card);
+    color: var(--ink);
+  }
+</style>

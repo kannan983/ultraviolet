@@ -56,6 +56,60 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       </div>
     </section>
 
+    <!-- Experience -->
+    <section class="quirks-section">
+      <h2 class="section-title">
+        <span class="title-prefix">~$</span> git log <span class="title-suffix">--career</span>
+      </h2>
+      <ol class="career">
+        {[
+          {
+            when: 'Apr 2025 – now',
+            role: 'DevSecOps Engineer',
+            org: 'TTS ME · Dubai',
+            points: [
+              'Built the first CI/CD pipelines (Forgejo Actions + Ansible): deploys went from 45–60 min to 3–15 min across 20+ Java apps',
+              'Containerised 15-year-old Tomcat apps and added Grafana + Loki monitoring across 20 production apps',
+              'Lead the infrastructure team: Proxmox, Traefik, Linux and Windows servers',
+            ],
+          },
+          {
+            when: 'Oct 2024 – Mar 2025',
+            role: 'Project Associate',
+            org: 'IIT Madras · AI4Bharat',
+            points: ['Python automation for transcription and education-content pipelines, AWS S3 for research teams'],
+          },
+          {
+            when: '2020 – Sep 2024',
+            role: 'Freelance Security Consultant',
+            org: 'Remote',
+            points: ['15+ private security assessments: web app and API pentests, OWASP Top 10, remediation guidance'],
+          },
+          {
+            when: 'Oct 2019 – Feb 2020',
+            role: 'SOC Analyst',
+            org: 'TVS Motor Company · Chennai',
+            points: ['Triaged 50+ security events a day across 100+ endpoints'],
+          },
+        ].map((job, i) => (
+          <li class="job">
+            <span class="job-hash">{['a3f9c2e', '7b1d04a', 'e52c8f1', '19d6b3c'][i]}</span>
+            <div class="job-body">
+              <p class="job-head">
+                <span class="job-role">{job.role}</span>
+                <span class="job-org">{job.org}</span>
+              </p>
+              <p class="job-when">{job.when}</p>
+              <ul class="job-points">
+                {job.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="career-foot">B.Tech Computer Science · Karunya Institute of Technology, 2020</p>
+    </section>
+
     <!-- The Quirks -->
     <section class="quirks-section">
       <h2 class="section-title">
@@ -196,7 +250,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
             <span>ls -la</span>
             <span class="cta-hint">see the projects</span>
           </a>
-          <a href="/Kannan_CV.pdf" download class="cta-resume">
+          <a href="/Kannan_CV.pdf" download="Kannan_Giridharan_DevSecOps_Resume.pdf" class="cta-resume">
             <span>cat resume.pdf</span>
             <span class="cta-hint">download cv</span>
           </a>
@@ -347,6 +401,105 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     padding: 4rem 1.5rem;
     max-width: 800px;
     margin: 0 auto;
+  }
+
+  .career {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid rgb(var(--violet-rgb) / 0.3);
+  }
+
+  .job {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    padding: 0 0 2rem 1.5rem;
+  }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--violet);
+  }
+
+  .job:first-child::before {
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgb(var(--teal-rgb) / 0.2);
+  }
+
+  .job-hash {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #a16207;
+    padding-top: 0.2rem;
+  }
+
+  .job-body {
+    flex: 1;
+  }
+
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: baseline;
+  }
+
+  .job-role {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .job-org {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--teal);
+  }
+
+  .job-when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #666;
+    margin: 0.25rem 0 0.6rem;
+  }
+
+  .job-points {
+    margin: 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+    color: #999;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .career-foot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #666;
+    padding-left: 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .job-hash {
+      display: none;
+    }
+  }
+
+  :global(html.light) .job-role {
+    color: var(--ink);
+  }
+
+  :global(html.light) .job-points,
+  :global(html.light) .job-when,
+  :global(html.light) .career-foot {
+    color: var(--muted);
   }
 
   .section-title {
