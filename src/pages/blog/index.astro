@@ -26,9 +26,40 @@ const postsByYear = posts.reduce((acc, post) => {
 }, {} as Record<number, typeof posts>);
 
 const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
+
+// Personal posts live on Ghost (linhex.com); pulled from its RSS at build time.
+// ponytail: regex RSS parse, fine for Ghost's fixed format; use a real XML parser if the feed source changes.
+const GHOST = 'https://linhex.com/';
+const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decode = (s: string) =>
+  s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, e) => entities[e]);
+let ghostPosts: { title: string; link: string; date: Date; excerpt: string }[] = [];
+try {
+  const res = await fetch(`${GHOST}rss/`, { signal: AbortSignal.timeout(5000) });
+  const xml = await res.text();
+  ghostPosts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+    .map(([, item]) => {
+      const tag = (name: string) =>
+        item.match(new RegExp(`<${name}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${name}>`))?.[1] ?? '';
+      const text = decode(tag('description').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      return {
+        title: decode(tag('title')),
+        link: tag('link'),
+        date: new Date(tag('pubDate')),
+        excerpt: text.length > 160 ? text.slice(0, 160).trimEnd() + '…' : text,
+      };
+    })
+    .filter((p) => p.link.startsWith(GHOST))
+    .slice(0, 5);
+} catch {
+  // linhex.com unreachable at build: section still renders with the link only
+}
 ---
 
-<BaseLayout title="~/thoughts | Blog" description="Brain dumps, discoveries, and late-night realizations about security, making, and everything in between">
+<BaseLayout title="~/thoughts | Blog" description="Brain dumps, discoveries, and notes on DevOps, security and building things">
   <main class="blog-page">
     <!-- Terminal Header -->
     <section class="terminal-header-section">
@@ -54,11 +85,6 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
         <div class="stat">
           <span class="stat-value">{posts.reduce((acc, p) => acc + readingTime(p.body), 0)}</span>
           <span class="stat-label">min total read</span>
-        </div>
-        <div class="stat-divider">|</div>
-        <div class="stat">
-          <span class="stat-value">~2am</span>
-          <span class="stat-label">avg write time</span>
         </div>
       </div>
     </section>
@@ -131,41 +157,49 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
               <p class="empty-prompt">~$ cat ~/thoughts</p>
               <p class="empty-output">cat: ~/thoughts: File is empty</p>
               <p class="empty-cursor">~$ _</p>
-              <p class="empty-message">// the thoughts are brewing... check back after my next 2am session</p>
+              <p class="empty-message">// the thoughts are brewing... check back soon</p>
             </div>
           </div>
         )}
       </div>
     </section>
 
-    <!-- Subscribe CTA -->
+    <!-- Personal blog (Ghost) -->
     <section class="subscribe-section">
       <div class="subscribe-card">
         <div class="subscribe-header">
           <span class="subscribe-prompt">~$</span>
-          <span class="subscribe-command">subscribe --to=brain-dumps</span>
+          <span class="subscribe-command">ls ~/personal</span>
         </div>
         <p class="subscribe-description">
-          Get notified when I write something new. No spam, just thoughts.
+          Life, philosophy and the non-technical thoughts live on my personal blog.
           <br/>
-          <span class="subscribe-hint">// I promise to only email you when I actually have something interesting to say</span>
+          <span class="subscribe-hint">// symlinked to linhex.com</span>
         </p>
-        <form class="subscribe-form">
-          <div class="input-wrapper">
-            <span class="input-prefix">email:</span>
-            <input type="email" placeholder="you@example.com" class="subscribe-input" />
-          </div>
-          <button type="submit" class="subscribe-button">
-            <span>./subscribe.sh</span>
-          </button>
-        </form>
+        {ghostPosts.length > 0 && (
+          <ul class="ghost-list">
+            {ghostPosts.map((p) => (
+              <li>
+                <a href={p.link} target="_blank" rel="noopener" class="ghost-post">
+                  <span class="ghost-meta">[{formatDate(p.date)}]</span>
+                  <span class="ghost-title">{p.title}</span>
+                  {p.excerpt && <span class="ghost-excerpt">{p.excerpt}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div class="ghost-actions">
+          <a href="https://linhex.com/" target="_blank" rel="noopener" class="subscribe-button">./open linhex.com</a>
+          <a href="https://linhex.com/#/portal/signup" target="_blank" rel="noopener" class="ghost-secondary">./subscribe.sh</a>
+        </div>
       </div>
     </section>
 
     <!-- Fun Footer -->
     <section class="blog-footer">
       <div class="footer-content">
-        <p class="footer-quote">"The best documentation is the one you write at 2am when you finally figure out the bug"</p>
+        <p class="footer-quote">"The best documentation is the one you write right after you fix the bug"</p>
         <p class="footer-attribution">- me, probably</p>
       </div>
     </section>
@@ -194,11 +228,11 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .prompt-path {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .prompt-symbol {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .prompt-command {
@@ -206,7 +240,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .cursor {
-    color: #4ecdc4;
+    color: var(--teal);
     animation: blink 1s step-end infinite;
   }
 
@@ -248,7 +282,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .stat-value {
-    color: #4ecdc4;
+    color: var(--teal);
     font-weight: 600;
   }
 
@@ -291,15 +325,15 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .filter-tab:hover {
-    background: rgba(102, 126, 234, 0.1);
-    border-color: rgba(102, 126, 234, 0.3);
-    color: #667eea;
+    background: rgb(var(--violet-rgb) / 0.1);
+    border-color: rgb(var(--violet-rgb) / 0.3);
+    color: var(--violet);
   }
 
   .filter-tab.active {
-    background: rgba(78, 205, 196, 0.1);
-    border-color: rgba(78, 205, 196, 0.4);
-    color: #4ecdc4;
+    background: rgb(var(--teal-rgb) / 0.1);
+    border-color: rgb(var(--teal-rgb) / 0.4);
+    color: var(--teal);
   }
 
   .tab-icon {
@@ -328,7 +362,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .year-label {
-    color: #667eea;
+    color: var(--violet);
     font-size: 0.875rem;
   }
 
@@ -357,7 +391,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
 
   .post-entry:hover {
     transform: translateX(8px);
-    border-color: rgba(102, 126, 234, 0.3);
+    border-color: rgb(var(--violet-rgb) / 0.3);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
 
@@ -382,7 +416,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .post-timestamp {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .post-reading-time {
@@ -401,7 +435,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .post-entry:hover .post-title {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .post-description {
@@ -444,7 +478,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .post-entry:hover .post-arrow {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .post-arrow .arrow {
@@ -470,12 +504,12 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .empty-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-bottom: 0.5rem;
   }
 
   .empty-output {
-    color: #ff6b6b;
+    color: var(--coral);
     margin-bottom: 0.5rem;
   }
 
@@ -498,8 +532,8 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .subscribe-card {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border: 1px solid rgb(var(--violet-rgb) / 0.3);
     border-radius: 16px;
     padding: 2rem;
   }
@@ -510,7 +544,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
   }
 
   .subscribe-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .subscribe-command {
@@ -530,48 +564,70 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
     color: #555;
   }
 
-  .subscribe-form {
+  .ghost-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
     display: flex;
-    gap: 0.75rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ghost-post {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .ghost-post:hover {
+    background: rgb(var(--violet-rgb) / 0.15);
+  }
+
+  .ghost-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal);
+  }
+
+  .ghost-title {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .ghost-excerpt {
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  .ghost-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
     flex-wrap: wrap;
   }
 
-  .input-wrapper {
-    flex: 1;
-    min-width: 200px;
-    display: flex;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 0 1rem;
-  }
-
-  .input-prefix {
+  .ghost-secondary {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.875rem;
-    color: #666;
-    margin-right: 0.5rem;
+    color: var(--teal);
+    text-decoration: none;
   }
 
-  .subscribe-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    padding: 0.75rem 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem;
-    color: #fff;
-    outline: none;
-  }
-
-  .subscribe-input::placeholder {
-    color: #555;
+  .ghost-secondary:hover {
+    text-decoration: underline;
   }
 
   .subscribe-button {
+    display: inline-block;
+    text-decoration: none;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 100%);
     border: none;
     border-radius: 8px;
     font-family: 'JetBrains Mono', monospace;
@@ -583,7 +639,7 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
 
   .subscribe-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 5px 20px rgb(var(--violet-rgb) / 0.4);
   }
 
   /* Footer */
@@ -609,42 +665,45 @@ const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
 
   /* Light mode */
   :global(html.light) .blog-page {
-    background: #fafafa;
+    background: var(--paper);
   }
 
   :global(html.light) .post-entry {
-    background: #fff;
-    border-color: #eee;
+    background: var(--card);
+    border-color: var(--line);
   }
 
   :global(html.light) .post-title {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .stats-bar {
-    background: #fff;
-    border-color: #eee;
+    background: var(--card);
+    border-color: var(--line);
   }
 
   :global(html.light) .filter-tab {
-    background: #fff;
-    border-color: #ddd;
-    color: #666;
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--muted);
   }
 
   :global(html.light) .subscribe-card {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
-    border-color: rgba(102, 126, 234, 0.2);
+    background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    border-color: rgb(var(--violet-rgb) / 0.2);
   }
 
-  :global(html.light) .input-wrapper {
-    background: #fff;
-    border-color: #ddd;
+  :global(html.light) .ghost-post {
+    background: var(--card);
+  }
+
+  :global(html.light) .ghost-title {
+    color: var(--ink);
   }
 
   :global(html.light) .prompt-command,
   :global(html.light) .subscribe-command {
-    color: #111;
+    color: var(--ink);
   }
 
   /* Responsive */

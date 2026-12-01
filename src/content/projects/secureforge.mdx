@@ -1,0 +1,32 @@
+---
+title: SecureForge
+description: One Go binary that runs six security scanners on a codebase and turns the results into a single report and a CI quality gate.
+category: security
+tags: [Go, SAST, SCA, Semgrep, Trivy, CI/CD]
+date: 2026-04-28
+---
+
+## The Problem
+
+Semgrep, Trivy, TruffleHog, SpotBugs, OWASP Dependency-Check, ESLint. Each one is good, and each one has its own CLI, its own config and its own output format. Running all of them on every repository, then stitching the results into something a team can act on, is exactly the kind of work that quietly stops happening.
+
+## What It Does
+
+SecureForge runs them all with one command. Each repository gets a small config file, generated from a preset for its stack, and from then on a scan is just `secureforge`.
+
+The results come out as one report: a PDF for people, plus JSON and SARIF for tools. Set thresholds for critical, high, medium and low findings, and SecureForge fails the CI build when they're crossed, so issues get caught before they ship rather than in an audit.
+
+## Key Features
+
+- Code scanning, dependency scanning and secret detection in one pass
+- Presets for Angular, Node.js, Maven, Gradle, Python and Go
+- A quality gate with a non-zero exit code for CI/CD pipelines
+- Unified PDF, JSON and SARIF reports, optionally emailed after each scan
+- Report retention cleanup built in
+
+## Tech Stack
+
+- **Go**, a single binary orchestrating the scanners
+- Semgrep, Trivy, TruffleHog, SpotBugs, Dependency-Check, ESLint
+
+Built for scanning work projects, so the source stays private.

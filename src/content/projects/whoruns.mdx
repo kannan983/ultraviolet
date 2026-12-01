@@ -1,0 +1,36 @@
+---
+title: whoruns
+description: Find what's holding a port, and which project folder started it. One table, any OS.
+category: security
+image: /images/projects/whoruns/hero.svg
+tags: [Go, CLI, TUI, Linux, Security]
+github: https://github.com/kannan983/whoruns
+date: 2026-11-17
+---
+
+## The Problem
+
+`EADDRINUSE: address already in use :::3000`
+
+Something is sitting on the port. But what, and from which project? `ss` and `lsof` give you a PID. Windows gives you even less. Docker hides everything behind `docker-proxy`. So you end up chasing PIDs through `/proc` and Task Manager, a different way on every machine.
+
+## What It Does
+
+One command answers the whole question: the port, the app, the folder it was started from, and the exact command. Same output on Linux, macOS and Windows, and it understands Docker.
+
+Then it picked up a second job. `whoruns conns` shows live connections next to the process behind them, and flags the ones that look wrong: a binary running from `/tmp`, one deleted after it started, a process dressed up as a kernel thread. It's quick triage, not an antivirus, and it says so honestly.
+
+![whoruns listing ports, apps and project folders](/images/projects/whoruns/ports.svg)
+
+## Key Features
+
+- Ports, processes and project folders in one table
+- Live connections with suspicious-process flags, plus the binary's SHA-256 ready for VirusTotal
+- `whoruns top`: memory, CPU and GPU grouped by app, so a browser's 27 processes are one line
+- A live terminal UI with search and copy that works over SSH
+- One static binary with a checksum-verified installer
+
+## Tech Stack
+
+- **Go**, with gopsutil for native process data on every OS
+- Single binary, no runtime to install

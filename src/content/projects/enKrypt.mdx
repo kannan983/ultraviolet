@@ -1,0 +1,39 @@
+---
+title: enKrypt
+description: OpenPGP file encryption that runs entirely in your browser. Rust compiled to WebAssembly, zero network calls.
+category: security
+image: /images/projects/enkrypt/hero.png
+tags: [Rust, WebAssembly, Svelte, OpenPGP]
+github: https://github.com/kannan983/enKrypt
+date: 2026-07-13
+---
+
+## Why I Built It
+
+I wanted to learn WebAssembly properly. Not a "hello world", but something real where getting it wrong would matter. Encryption fit perfectly, and I had a target in mind: a modern take on WinPT, the old Windows privacy tray.
+
+## What It Does
+
+enKrypt generates keys, encrypts and signs files, and manages your keyring, all inside a browser tab. The entire OpenPGP engine is Rust compiled to WebAssembly. There's no backend doing crypto, because there's no backend at all. Your keys and files never leave your machine, and once loaded it works completely offline.
+
+![Encrypting a file to multiple recipients in enKrypt](/images/projects/enkrypt/encrypt.png)
+
+## The Hard Parts
+
+The real learning was in what tutorials never mention:
+
+- Every key generation crashed, because the crypto library asks the OS for the time, and WebAssembly has no OS clock. One feature flag swapping in a browser clock fixed everything.
+- The UI froze during RSA-4096 key generation, so all crypto moved into a Web Worker behind a small typed message layer.
+- The build optimiser rejected the output until I enabled the right WebAssembly features.
+
+## Proof It Works
+
+- Decrypts a real message produced by GnuPG 2.4, so it talks to the real world, not just to itself
+- Generates post-quantum keys (ML-KEM / ML-DSA) alongside Ed25519 and RSA
+- Runs under a strict Content Security Policy with zero network requests
+- The whole engine is about 0.87 MB gzipped
+
+## Tech Stack
+
+- **Rust** (rpgp) compiled to WebAssembly with wasm-bindgen
+- **Svelte 5** UI, TypeScript types generated straight from the Rust code

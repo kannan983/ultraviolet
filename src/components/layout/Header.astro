@@ -16,7 +16,8 @@ import ThemeToggle from './ThemeToggle.vue';
     <Navigation />
 
     <!-- Theme Toggle -->
-    <ThemeToggle client:only="vue" />
+    <!-- fixed-size slot: the toggle renders after JS loads; reserving its space stops the nav jumping -->
+    <span class="toggle-slot"><ThemeToggle client:only="vue" /></span>
   </div>
 </header>
 
@@ -40,6 +41,14 @@ import ThemeToggle from './ThemeToggle.vue';
     height: 64px;
   }
 
+  .toggle-slot {
+    display: inline-flex;
+    justify-content: flex-end;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
   .logo {
     display: flex;
     align-items: center;
@@ -55,7 +64,7 @@ import ThemeToggle from './ThemeToggle.vue';
   }
 
   .logo-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
     opacity: 0.7;
   }
 
@@ -65,7 +74,7 @@ import ThemeToggle from './ThemeToggle.vue';
   }
 
   .logo-cursor {
-    color: #4ecdc4;
+    color: var(--teal);
     animation: blink 1s step-end infinite;
   }
 
@@ -75,12 +84,12 @@ import ThemeToggle from './ThemeToggle.vue';
   }
 
   .logo:hover .logo-prompt {
-    color: #667eea;
+    color: var(--violet);
     opacity: 1;
   }
 
   .logo:hover .logo-cursor {
-    color: #667eea;
+    color: var(--violet);
   }
 
   /* Light mode */
@@ -90,11 +99,11 @@ import ThemeToggle from './ThemeToggle.vue';
   }
 
   :global(html.light) .logo-text {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .logo-prompt,
   :global(html.light) .logo-cursor {
-    color: #667eea;
+    color: var(--violet);
   }
 </style>

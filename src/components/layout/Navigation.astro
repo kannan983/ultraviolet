@@ -6,7 +6,6 @@ const navItems = [
   { label: './', tooltip: 'Home', href: '/' },
   { label: 'whoami', tooltip: 'About', href: '/about' },
   { label: 'ls -la', tooltip: 'Projects', href: '/projects' },
-  { label: '--hire', tooltip: 'Services', href: '/services' },
   { label: '~/thoughts', tooltip: 'Blog', href: '/blog' },
   { label: 'ping', tooltip: 'Contact', href: '/contact' },
   { label: '> _', tooltip: 'Interactive', href: '/interactive' },
@@ -73,11 +72,11 @@ const navItems = [
   }
 
   .nav-link:hover {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .nav-link.nav-active {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .nav-underline {
@@ -86,7 +85,7 @@ const navItems = [
     left: 50%;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #667eea, #4ecdc4);
+    background: linear-gradient(90deg, var(--violet), var(--teal));
     transition: all 0.3s ease;
     transform: translateX(-50%);
   }
@@ -119,7 +118,7 @@ const navItems = [
   }
 
   .mobile-menu-btn:hover .hamburger span {
-    background: #4ecdc4;
+    background: var(--teal);
   }
 
   /* Mobile nav (hidden by default) */
@@ -153,13 +152,13 @@ const navItems = [
 
   .mobile-link:hover,
   .mobile-link.mobile-active {
-    background: rgba(78, 205, 196, 0.1);
+    background: rgb(var(--teal-rgb) / 0.1);
   }
 
   .mobile-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 1rem;
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .mobile-tooltip {
@@ -175,29 +174,29 @@ const navItems = [
 
   /* Light mode */
   :global(html.light) .nav-link {
-    color: #666;
+    color: var(--muted);
   }
 
   :global(html.light) .nav-link:hover,
   :global(html.light) .nav-link.nav-active {
-    color: #667eea;
+    color: var(--violet);
   }
 
   :global(html.light) .nav-underline {
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    background: linear-gradient(90deg, var(--violet), var(--violet-2));
   }
 
   :global(html.light) .mobile-nav {
     background: rgba(255, 255, 255, 0.98);
-    border-color: #eee;
+    border-color: var(--line);
   }
 
   :global(html.light) .mobile-label {
-    color: #667eea;
+    color: var(--violet);
   }
 
   :global(html.light) .mobile-tooltip {
-    color: #999;
+    color: var(--muted);
   }
 </style>
 

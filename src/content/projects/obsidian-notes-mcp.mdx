@@ -1,0 +1,30 @@
+---
+title: obsidian-notes-mcp
+description: An MCP server that lets Claude read, search and write my Obsidian notes, with one-line setup.
+category: ai
+tags: [TypeScript, MCP, Bun, Obsidian]
+github: https://github.com/kannan983/obsidian-notes-mcp
+date: 2026-01-06
+---
+
+## The Problem
+
+My notes live in Obsidian, and I wanted my AI assistant to work with them: find things, update a daily note, pull context from old meeting notes. The existing Obsidian connectors either needed fiddly configuration or sent entire notes back on every request, which burns through tokens fast.
+
+## What It Does
+
+obsidian-notes-mcp is a Model Context Protocol server that connects Claude Code or Claude Desktop to an Obsidian vault. Setup is a single command. From there, Claude can list, read, create and edit notes, search by text, tag or frontmatter, and work with daily, weekly and monthly notes.
+
+It's built to be frugal: responses return only what's needed instead of whole notes, which keeps conversations fast and cheap.
+
+## Key Features
+
+- One-line setup for Claude Code, plus a config snippet for Claude Desktop
+- 18 tools: note editing, three kinds of search, periodic notes, batch operations
+- Trimmed responses to keep token usage low
+- Published on npm, runs with `npx`, no install step
+
+## Tech Stack
+
+- **TypeScript** on **Bun**
+- Talks to Obsidian through the Local REST API plugin

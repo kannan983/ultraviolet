@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import ContactForm from '@components/contact/ContactForm.vue';
 ---
 
 <BaseLayout title="ping | Contact Kannan" description="Establish a connection - let's build something together">
@@ -34,7 +33,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
         <div class="status-details">
           <div class="status-row">
             <span class="status-key">uptime:</span>
-            <span class="status-val">probably caffeinated</span>
+            <span class="status-val">steady</span>
           </div>
           <div class="status-row">
             <span class="status-key">mood:</span>
@@ -58,9 +57,11 @@ import ContactForm from '@components/contact/ContactForm.vue';
             <span class="form-title">establish_connection()</span>
           </div>
           <div class="form-wrapper">
-            <ContactForm client:only="vue" />
+            <a href="mailto:kannan@kannan.sh?subject=Hello%20Kannan" class="mail-button">
+              ./send_mail.sh kannan@kannan.sh
+            </a>
           </div>
-          <p class="form-hint">// response time: usually within 24h, faster if it's 2am</p>
+          <p class="form-hint">// response time: usually within 24h</p>
         </div>
 
         <!-- Channels Section -->
@@ -86,7 +87,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
               open ports
             </h3>
             <div class="port-list">
-              <a href="https://github.com/krisk248" target="_blank" rel="noopener" class="port-link">
+              <a href="https://github.com/kannan983" target="_blank" rel="noopener" class="port-link">
                 <span class="port-number">:443</span>
                 <span class="port-name">github</span>
                 <span class="port-status">&#x2192;</span>
@@ -148,7 +149,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
             <ul class="project-list">
               <li>security automation tools</li>
               <li>3D printed gadgets</li>
-              <li>random 2am ideas</li>
+              <li>homelab experiments</li>
             </ul>
             <p class="collab-hint">// got something interesting? let's break... I mean build it together</p>
           </div>
@@ -167,14 +168,6 @@ import ContactForm from '@components/contact/ContactForm.vue';
               <div class="latency-row">
                 <span class="latency-type">signal/matrix</span>
                 <span class="latency-time">~few hours</span>
-              </div>
-              <div class="latency-row">
-                <span class="latency-type">urgent</span>
-                <span class="latency-time">~2h (if awake)</span>
-              </div>
-              <div class="latency-row">
-                <span class="latency-type">weekends</span>
-                <span class="latency-time">variable (projects mode)</span>
               </div>
             </div>
           </div>
@@ -219,7 +212,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
     position: absolute;
     width: 200px;
     height: 200px;
-    border: 2px solid rgba(78, 205, 196, 0.3);
+    border: 2px solid rgb(var(--teal-rgb) / 0.3);
     border-radius: 50%;
     animation: ping-expand 3s ease-out infinite;
     transform: translate(-50%, -50%);
@@ -256,11 +249,11 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .prompt-path {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .prompt-symbol {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .prompt-command {
@@ -268,7 +261,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .cursor {
-    color: #4ecdc4;
+    color: var(--teal);
     animation: blink 1s step-end infinite;
   }
 
@@ -295,7 +288,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .response-line .highlight {
-    color: #4ecdc4;
+    color: var(--teal);
     font-weight: 600;
   }
 
@@ -307,8 +300,8 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .status-card {
-    background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
-    border: 1px solid rgba(78, 205, 196, 0.3);
+    background: linear-gradient(135deg, rgb(var(--teal-rgb) / 0.1) 0%, rgb(var(--violet-rgb) / 0.1) 100%);
+    border: 1px solid rgb(var(--teal-rgb) / 0.3);
     border-radius: 12px;
     padding: 1.5rem;
   }
@@ -329,8 +322,8 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .status-indicator.online {
-    background: #4ecdc4;
-    box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+    background: var(--teal);
+    box-shadow: 0 0 10px rgb(var(--teal-rgb) / 0.5);
   }
 
   .status-indicator.online::before {
@@ -338,7 +331,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    border: 2px solid rgba(78, 205, 196, 0.3);
+    border: 2px solid rgb(var(--teal-rgb) / 0.3);
     animation: pulse-ring 2s ease-out infinite;
   }
 
@@ -353,7 +346,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .status-value {
-    color: #4ecdc4;
+    color: var(--teal);
     font-weight: 600;
   }
 
@@ -378,7 +371,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .status-val.highlight {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   /* Contact Grid */
@@ -392,6 +385,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
+    align-items: start;
   }
 
   @media (min-width: 768px) {
@@ -416,7 +410,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .form-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .form-title {
@@ -425,6 +419,22 @@ import ContactForm from '@components/contact/ContactForm.vue';
 
   .form-wrapper {
     padding: 1.5rem;
+  }
+
+  .mail-button {
+    display: block;
+    text-align: center;
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .mail-button:hover {
+    background: rgb(var(--teal-rgb) / 0.1);
   }
 
   .form-hint {
@@ -449,8 +459,8 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .channel-card.highlight-card {
-    border-color: rgba(102, 126, 234, 0.3);
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-color: rgb(var(--violet-rgb) / 0.3);
+    background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
   }
 
   .channel-card.secure-card {
@@ -490,7 +500,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .channel-link:hover {
-    background: rgba(78, 205, 196, 0.1);
+    background: rgb(var(--teal-rgb) / 0.1);
   }
 
   .channel-protocol {
@@ -498,7 +508,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .channel-address {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   /* Ports */
@@ -521,7 +531,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .port-link:hover {
-    background: rgba(102, 126, 234, 0.1);
+    background: rgb(var(--violet-rgb) / 0.1);
   }
 
   .port-link:hover .port-status {
@@ -539,11 +549,11 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .port-link:hover .port-name {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .port-status {
-    color: #667eea;
+    color: var(--violet);
     transition: transform 0.2s ease;
   }
 
@@ -611,7 +621,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   .secure-handle {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.875rem;
-    color: #22c55e;
+    color: var(--green);
   }
 
   .secure-badge {
@@ -619,7 +629,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
     font-size: 0.625rem;
     padding: 0.25rem 0.5rem;
     background: rgba(34, 197, 94, 0.2);
-    color: #22c55e;
+    color: var(--green);
     border-radius: 4px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -645,7 +655,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
     content: '>';
     position: absolute;
     left: 0;
-    color: #667eea;
+    color: var(--violet);
   }
 
   .collab-hint {
@@ -678,7 +688,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .latency-time {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   /* Footer */
@@ -693,7 +703,7 @@ import ContactForm from '@components/contact/ContactForm.vue';
   }
 
   .footer-output {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-bottom: 0.5rem;
   }
 
@@ -709,32 +719,32 @@ import ContactForm from '@components/contact/ContactForm.vue';
 
   /* Light mode */
   :global(html.light) .contact-page {
-    background: #fafafa;
+    background: var(--paper);
   }
 
   :global(html.light) .form-container,
   :global(html.light) .channel-card {
-    background: #fff;
-    border-color: #eee;
+    background: var(--card);
+    border-color: var(--line);
   }
 
   :global(html.light) .status-card {
-    background: linear-gradient(135deg, rgba(78, 205, 196, 0.05) 0%, rgba(102, 126, 234, 0.05) 100%);
-    border-color: rgba(78, 205, 196, 0.2);
+    background: linear-gradient(135deg, rgb(var(--teal-rgb) / 0.05) 0%, rgb(var(--violet-rgb) / 0.05) 100%);
+    border-color: rgb(var(--teal-rgb) / 0.2);
   }
 
   :global(html.light) .form-header {
-    background: #f5f5f5;
-    border-color: #eee;
+    background: var(--paper);
+    border-color: var(--line);
   }
 
   :global(html.light) .prompt-command,
   :global(html.light) .form-title {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .channel-card.highlight-card {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
   }
 
   :global(html.light) .channel-card.secure-card {

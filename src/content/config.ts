@@ -6,7 +6,7 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     category: z.enum(['security', '3d-printing', 'electronics', 'python', 'ai', 'devops']),
-    image: z.string(),
+    image: z.string().optional(),
     tags: z.array(z.string()),
     github: z.string().url().optional(),
     demo: z.string().url().optional(),

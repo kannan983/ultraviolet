@@ -1,0 +1,207 @@
+---
+import { badges, tryhackmeBadgeToken, type Badge } from '@/data/badges';
+
+const icons = import.meta.glob<string>('../../assets/badges/*.svg', { query: '?raw', import: 'default', eager: true });
+const iconFor = (name?: string) => (name ? icons[`../../assets/badges/${name}.svg`] : undefined);
+const linkAttrs = (b: Badge) => (b.url ? { href: b.url, target: '_blank', rel: 'noopener' } : {});
+
+const groups = [
+  { label: 'certifications', items: badges.filter((b) => b.show && b.kind === 'cert'), thm: false },
+  { label: 'active on', items: badges.filter((b) => b.show && b.kind === 'platform'), thm: Boolean(tryhackmeBadgeToken) },
+].filter((g) => g.items.length > 0 || g.thm);
+---
+
+{groups.length > 0 && (
+  <aside class="badges" aria-label="Certifications and platforms">
+    {groups.map((g) => (
+      <div class="badge-group">
+        <p class="badges-label">{g.label}</p>
+        {g.items.length > 0 && (
+          <div class:list={['badge-grid', g.items.some((b) => b.image) && 'tiles']}>
+            {g.items.map((b) => {
+              const Tag = b.url ? 'a' : 'div';
+              const svg = iconFor(b.icon);
+              if (b.image) {
+                return (
+                  <Tag class="badge-tile" title={b.label} {...linkAttrs(b)}>
+                    <img src={b.image} alt={`${b.label ?? b.name} badge`} width="110" height="110" />
+                    <span class="badge-name">{b.name}</span>
+                    {b.kind === 'cert' && b.url && <span class="badge-verify">verify &#x2197;</span>}
+                  </Tag>
+                );
+              }
+              return (
+                <Tag class="badge" {...linkAttrs(b)}>
+                  {svg && <span class="badge-icon" set:html={svg} />}
+                  <span class="badge-text">
+                    <span class="badge-name">{b.name}</span>
+                    {b.label && <span class="badge-sub">{b.label}</span>}
+                    {b.kind === 'cert' && b.url && <span class="badge-verify">verify &#x2197;</span>}
+                  </span>
+                </Tag>
+              );
+            })}
+          </div>
+        )}
+        {g.thm && (
+          <iframe
+            class="thm-card"
+            src={`https://tryhackme.com/badge/t/${tryhackmeBadgeToken}/embed?theme=dark`}
+            title="TryHackMe profile badge"
+            width="400"
+            height="172"
+            loading="lazy"
+            scrolling="no"
+            referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          ></iframe>
+        )}
+      </div>
+    ))}
+  </aside>
+)}
+
+
+<style>
+  .badges {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 400px;
+    opacity: 0;
+    animation: badges-in 0.6s ease 1s forwards;
+  }
+
+  .badges-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.75rem;
+  }
+
+  .badge-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .badge-grid.tiles {
+    justify-content: space-evenly;
+  }
+
+  .badge {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    font-family: 'JetBrains Mono', monospace;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  a.badge:hover {
+    border-color: rgb(var(--teal-rgb) / 0.5);
+    background: rgb(var(--teal-rgb) / 0.08);
+  }
+
+  .badge-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .badge-tile img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+  }
+
+  a.badge-tile:hover {
+    transform: translateY(-3px);
+  }
+
+  .badge-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .badge-icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: #ddd;
+  }
+
+  .badge-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .badge-name {
+    color: #ddd;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .badge-sub {
+    color: #777;
+    font-size: 0.7rem;
+  }
+
+  .badge-verify {
+    color: var(--teal);
+    font-size: 0.7rem;
+  }
+
+  .thm-card {
+    display: block;
+    margin-top: 0.75rem;
+    width: 400px;
+    max-width: 100%;
+    height: 172px;
+    border: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    color-scheme: light;
+  }
+
+  @keyframes badges-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  :global(html.light) .badge {
+    background: var(--card);
+    border-color: var(--line);
+  }
+
+  :global(html.light) .badge-name,
+  :global(html.light) .badge-icon {
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badges {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

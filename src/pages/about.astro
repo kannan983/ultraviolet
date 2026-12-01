@@ -81,11 +81,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         <div class="quirk-item">
           <span class="quirk-bullet">"</span>
           <span class="quirk-text">I prototype everything in my head before touching the keyboard</span>
-          <span class="quirk-bullet">",</span>
-        </div>
-        <div class="quirk-item">
-          <span class="quirk-bullet">"</span>
-          <span class="quirk-text">Best ideas come at 2am - the machines and I understand each other then</span>
           <span class="quirk-bullet">"</span>
         </div>
       </div>
@@ -275,7 +270,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   }
 
   .prompt {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .command {
@@ -289,7 +284,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
   .output-main {
     font-size: 1.5rem;
-    color: #667eea;
+    color: var(--violet);
     font-weight: 600;
   }
 
@@ -327,8 +322,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
   .story-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(102, 126, 234, 0.3);
-    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.1);
+    border-color: rgb(var(--violet-rgb) / 0.3);
+    box-shadow: 0 10px 40px rgb(var(--violet-rgb) / 0.1);
   }
 
   .card-icon {
@@ -433,15 +428,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   }
 
   .stack-tag:hover {
-    background: rgba(102, 126, 234, 0.1);
-    border-color: rgba(102, 126, 234, 0.3);
-    color: #667eea;
+    background: rgb(var(--violet-rgb) / 0.1);
+    border-color: rgb(var(--violet-rgb) / 0.3);
+    color: var(--violet);
   }
 
   .stack-tag.primary {
-    background: rgba(78, 205, 196, 0.1);
-    border-color: rgba(78, 205, 196, 0.3);
-    color: #4ecdc4;
+    background: rgb(var(--teal-rgb) / 0.1);
+    border-color: rgb(var(--teal-rgb) / 0.3);
+    color: var(--teal);
   }
 
   .stack-note {
@@ -476,7 +471,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   }
 
   .motivation-item h4 {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-bottom: 0.25rem;
   }
 
@@ -525,24 +520,24 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   }
 
   .cta-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 100%);
     color: #fff;
   }
 
   .cta-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 10px 30px rgb(var(--violet-rgb) / 0.4);
   }
 
   .cta-secondary {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .cta-secondary:hover {
-    background: rgba(78, 205, 196, 0.1);
-    border-color: #4ecdc4;
+    background: rgb(var(--teal-rgb) / 0.1);
+    border-color: var(--teal);
   }
 
   .cta-resume {
@@ -567,34 +562,58 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
   /* Light mode */
   :global(html.light) .about-page {
-    background: #fafafa;
-    color: #333;
+    background: var(--paper);
+    color: var(--ink);
   }
 
   :global(html.light) .terminal-window {
-    background: #fff;
+    background: var(--card);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
   }
 
   :global(html.light) .terminal-header {
-    background: #f5f5f5;
+    background: var(--paper);
   }
 
   :global(html.light) .story-card {
-    background: #fff;
-    border-color: #eee;
+    background: var(--card);
+    border-color: var(--line);
   }
 
   :global(html.light) .story-card h3 {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .story-card p {
-    color: #666;
+    color: var(--muted);
   }
 
-  :global(html.light) .cta-text {
-    color: #111;
+  :global(html.light) .cta-text,
+  :global(html.light) .command,
+  :global(html.light) .title-suffix,
+  :global(html.light) .stack-category h3 {
+    color: var(--ink);
+  }
+
+  /* code-style sections: Dracula yellow/pink are unreadable on paper */
+  :global(html.light) .title-prefix {
+    color: var(--violet-2);
+  }
+
+  :global(html.light) .title-string,
+  :global(html.light) .quirk-bullet,
+  :global(html.light) .quirk-text,
+  :global(html.light) .cta-resume {
+    color: #a16207;
+  }
+
+  :global(html.light) .cta-resume {
+    background: rgb(161 98 7 / 0.06);
+    border-color: rgb(161 98 7 / 0.3);
+  }
+
+  :global(html.light) .cta-resume:hover {
+    border-color: #a16207;
   }
 
   /* Responsive */

@@ -1,11 +1,53 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { getPortfolioRepos } from '@/data/github';
 
-const allProjects = await getCollection('projects');
+// Written project pages (src/content/projects) + repos tagged `portfolio` on GitHub.
+// A repo with a written page shows once, linking to that page.
+type Card = {
+  title: string;
+  description: string;
+  category?: string;
+  date: Date;
+  tags: string[];
+  github?: string;
+  demo?: string;
+  page?: string;
+};
 
-// Group projects by category
-const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'devops'];
+const written: Card[] = (await getCollection('projects')).map((p) => ({
+  title: p.data.title,
+  description: p.data.description,
+  category: p.data.category,
+  date: p.data.date,
+  tags: p.data.tags,
+  github: p.data.github,
+  demo: p.data.demo,
+  page: `/projects/${p.slug}`,
+}));
+const writtenRepos = new Set(written.map((c) => c.github?.toLowerCase()).filter(Boolean));
+const fromGithub: Card[] = (await getPortfolioRepos())
+  .filter((r) => !writtenRepos.has(r.url.toLowerCase()))
+  .map((r) => ({
+    title: r.name,
+    description: r.description,
+    category: r.category,
+    date: r.pushedAt,
+    tags: [r.language, ...r.topics].filter((t): t is string => Boolean(t)),
+    github: r.url,
+    demo: r.homepage,
+  }));
+const allProjects = [...written, ...fromGithub].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const categoryIcons: Record<string, string> = {
+  security: '\u{1F6E1}',
+  '3d-printing': '\u{1F4E6}',
+  electronics: '\u{26A1}',
+  python: '\u{1F40D}',
+  ai: '\u{1F916}',
+  devops: '\u{2699}',
+};
 ---
 
 <BaseLayout title="ls -la | Projects" description="Explore my work across security, making, and automation">
@@ -59,39 +101,36 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
       <div class="projects-grid">
         {allProjects.length > 0 ? (
           allProjects.map((project) => (
-            <article class="project-card" data-category={project.data.category}>
+            <article class="project-card" data-category={project.category ?? 'other'}>
               <div class="project-header">
-                <span class="project-type">
-                  {project.data.category === 'security' && '&#x1F6E1;'}
-                  {project.data.category === '3d-printing' && '&#x1F4E6;'}
-                  {project.data.category === 'electronics' && '&#x26A1;'}
-                  {project.data.category === 'python' && '&#x1F40D;'}
-                  {project.data.category === 'ai' && '&#x1F916;'}
-                  {project.data.category === 'devops' && '&#x2699;'}
-                </span>
-                <span class="project-date">{new Date(project.data.date).toISOString().split('T')[0]}</span>
+                <span class="project-type">{project.category ? categoryIcons[project.category] : '\u{1F4C1}'}</span>
+                <span class="project-date">{project.date.toISOString().split('T')[0]}</span>
               </div>
-              <h3 class="project-title">{project.data.title}</h3>
-              <p class="project-description">{project.data.description}</p>
+              <h3 class="project-title">{project.title}</h3>
+              <p class="project-description">{project.description}</p>
               <div class="project-tags">
-                {project.data.tags?.slice(0, 3).map((tag: string) => (
+                {project.tags.slice(0, 3).map((tag) => (
                   <span class="project-tag">{tag}</span>
                 ))}
               </div>
               <div class="project-links">
-                {project.data.github && (
-                  <a href={project.data.github} target="_blank" rel="noopener" class="project-link">
+                {project.github ? (
+                  <a href={project.github} target="_blank" rel="noopener" class:list={['project-link', !project.page && 'primary']}>
                     <span>git clone</span>
                   </a>
+                ) : (
+                  <span class="project-link private">private repo</span>
                 )}
-                {project.data.demo && (
-                  <a href={project.data.demo} target="_blank" rel="noopener" class="project-link">
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noopener" class="project-link">
                     <span>./run</span>
                   </a>
                 )}
-                <a href={`/projects/${project.slug}`} class="project-link primary">
-                  <span>cat README</span>
-                </a>
+                {project.page && (
+                  <a href={project.page} class="project-link primary">
+                    <span>cat README</span>
+                  </a>
+                )}
               </div>
             </article>
           ))
@@ -100,7 +139,7 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
             <div class="empty-terminal">
               <p class="empty-prompt">~$ ls -la projects/</p>
               <p class="empty-output">total 0</p>
-              <p class="empty-message">// projects loading... or maybe I'm still building them at 2am</p>
+              <p class="empty-message">// projects loading... or maybe I'm still building them</p>
             </div>
           </div>
         )}
@@ -142,11 +181,11 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
   }
 
   .prompt-path {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .prompt-symbol {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .prompt-command {
@@ -154,7 +193,7 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
   }
 
   .cursor {
-    color: #4ecdc4;
+    color: var(--teal);
     animation: blink 1s step-end infinite;
   }
 
@@ -200,15 +239,15 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
   }
 
   .filter-tab:hover {
-    background: rgba(102, 126, 234, 0.1);
-    border-color: rgba(102, 126, 234, 0.3);
-    color: #667eea;
+    background: rgb(var(--violet-rgb) / 0.1);
+    border-color: rgb(var(--violet-rgb) / 0.3);
+    color: var(--violet);
   }
 
   .filter-tab.active {
-    background: rgba(78, 205, 196, 0.1);
-    border-color: rgba(78, 205, 196, 0.4);
-    color: #4ecdc4;
+    background: rgb(var(--teal-rgb) / 0.1);
+    border-color: rgb(var(--teal-rgb) / 0.4);
+    color: var(--teal);
   }
 
   .tab-icon {
@@ -238,7 +277,7 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
 
   .project-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(102, 126, 234, 0.3);
+    border-color: rgb(var(--violet-rgb) / 0.3);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   }
 
@@ -308,19 +347,26 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
   }
 
   .project-link:hover {
-    background: rgba(102, 126, 234, 0.1);
-    border-color: rgba(102, 126, 234, 0.3);
-    color: #667eea;
+    background: rgb(var(--violet-rgb) / 0.1);
+    border-color: rgb(var(--violet-rgb) / 0.3);
+    color: var(--violet);
   }
 
   .project-link.primary {
-    background: rgba(78, 205, 196, 0.1);
-    border-color: rgba(78, 205, 196, 0.3);
-    color: #4ecdc4;
+    background: rgb(var(--teal-rgb) / 0.1);
+    border-color: rgb(var(--teal-rgb) / 0.3);
+    color: var(--teal);
   }
 
   .project-link.primary:hover {
-    background: rgba(78, 205, 196, 0.2);
+    background: rgb(var(--teal-rgb) / 0.2);
+  }
+
+  .project-link.private,
+  .project-link.private:hover {
+    background: transparent;
+    border-style: dashed;
+    color: #666;
   }
 
   /* Empty State */
@@ -339,7 +385,7 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
   }
 
   .empty-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-bottom: 0.5rem;
   }
 
@@ -373,7 +419,7 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
     align-items: center;
     gap: 0.25rem;
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 100%);
     border-radius: 12px;
     font-family: 'JetBrains Mono', monospace;
     color: #fff;
@@ -383,7 +429,7 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
 
   .cta-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 10px 30px rgb(var(--violet-rgb) / 0.4);
   }
 
   .cta-hint {
@@ -393,22 +439,23 @@ const categories = ['security', '3d-printing', 'electronics', 'python', 'ai', 'd
 
   /* Light mode */
   :global(html.light) .projects-page {
-    background: #fafafa;
+    background: var(--paper);
   }
 
   :global(html.light) .project-card {
-    background: #fff;
-    border-color: #eee;
+    background: var(--card);
+    border-color: var(--line);
   }
 
+  :global(html.light) .prompt-command,
   :global(html.light) .project-title {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .filter-tab {
-    background: #fff;
-    border-color: #ddd;
-    color: #666;
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--muted);
   }
 
   /* Responsive */

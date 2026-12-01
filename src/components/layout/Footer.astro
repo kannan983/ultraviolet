@@ -24,7 +24,7 @@ const buildTime = new Date().toISOString().split('T')[0];
         <div class="system-info">
           <div class="info-line"><span class="info-key">OS:</span> Human v1.0</div>
           <div class="info-line"><span class="info-key">Role:</span> DevSecOps + Maker</div>
-          <div class="info-line"><span class="info-key">Shell:</span> caffeinated-bash</div>
+          <div class="info-line"><span class="info-key">Shell:</span> zsh</div>
           <div class="info-line"><span class="info-key">Uptime:</span> since forever</div>
           <div class="info-line"><span class="info-key">Status:</span> <span class="status-online">building things</span></div>
         </div>
@@ -54,7 +54,7 @@ const buildTime = new Date().toISOString().split('T')[0];
           <span class="title-prompt">~/</span>ports
         </h3>
         <nav class="nav-list">
-          <a href="https://github.com/krisk248" target="_blank" rel="noopener" class="nav-item">
+          <a href="https://github.com/kannan983" target="_blank" rel="noopener" class="nav-item">
             <span class="port-num">:443</span>github
           </a>
           <a href="https://www.linkedin.com/in/kannan842/" target="_blank" rel="noopener" class="nav-item">
@@ -116,7 +116,7 @@ const buildTime = new Date().toISOString().split('T')[0];
       </div>
       <div class="bottom-center">
         <span class="build-info">
-          // built with mass caffine + astro + 2am energy
+          // built with astro + curiosity
         </span>
       </div>
       <div class="bottom-right">
@@ -160,7 +160,7 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .prompt {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-right: 0.5rem;
   }
 
@@ -178,7 +178,7 @@ const buildTime = new Date().toISOString().split('T')[0];
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
     line-height: 1.2;
-    color: #667eea;
+    color: var(--violet);
     white-space: pre;
   }
 
@@ -193,12 +193,12 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .info-key {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-right: 0.5rem;
   }
 
   .status-online {
-    color: #22c55e;
+    color: var(--green);
   }
 
   /* Footer Grid */
@@ -221,7 +221,7 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .title-prompt {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .nav-list {
@@ -241,12 +241,12 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .nav-item:hover {
-    color: #4ecdc4;
+    color: var(--teal);
     transform: translateX(4px);
   }
 
   .nav-prefix {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-right: 0.25rem;
     opacity: 0;
     transition: opacity 0.2s ease;
@@ -286,7 +286,7 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .secure-handle {
-    color: #22c55e;
+    color: var(--green);
     font-size: 0.7rem;
   }
 
@@ -323,7 +323,7 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .status-text {
-    color: #22c55e;
+    color: var(--green);
   }
 
   .ping-btn {
@@ -331,18 +331,18 @@ const buildTime = new Date().toISOString().split('T')[0];
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
-    background: rgba(78, 205, 196, 0.1);
-    border: 1px solid rgba(78, 205, 196, 0.3);
+    background: rgb(var(--teal-rgb) / 0.1);
+    border: 1px solid rgb(var(--teal-rgb) / 0.3);
     border-radius: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
-    color: #4ecdc4;
+    color: var(--teal);
     text-decoration: none;
     transition: all 0.2s ease;
   }
 
   .ping-btn:hover {
-    background: rgba(78, 205, 196, 0.2);
+    background: rgb(var(--teal-rgb) / 0.2);
     transform: translateY(-2px);
   }
 
@@ -368,7 +368,7 @@ const buildTime = new Date().toISOString().split('T')[0];
   }
 
   .copy-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .bottom-center {
@@ -404,31 +404,31 @@ const buildTime = new Date().toISOString().split('T')[0];
 
   /* Light mode */
   :global(html.light) .site-footer {
-    background: #fafafa;
-    border-color: #eee;
+    background: var(--paper);
+    border-color: var(--line);
   }
 
   :global(html.light) .ascii-art {
-    color: #667eea;
+    color: var(--violet);
   }
 
   :global(html.light) .info-line,
   :global(html.light) .nav-item,
   :global(html.light) .section-title {
-    color: #666;
+    color: var(--muted);
   }
 
   :global(html.light) .command {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .ping-btn {
-    background: rgba(78, 205, 196, 0.05);
+    background: rgb(var(--teal-rgb) / 0.05);
   }
 
   :global(html.light) .footer-terminal,
   :global(html.light) .footer-bottom {
-    border-color: #eee;
+    border-color: var(--line);
   }
 
   /* Responsive */

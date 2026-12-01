@@ -7,6 +7,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme palette. Accents are shared; dark values are the original colours.
+   Light mode ("warm paper") swaps in deeper accents that stay readable on light backgrounds. */
+:root {
+  --teal: #4ecdc4;
+  --teal-rgb: 78 205 196;
+  --violet: #667eea;
+  --violet-rgb: 102 126 234;
+  --violet-2: #764ba2;
+  --coral: #ff6b6b;
+  --coral-rgb: 255 107 107;
+  --green: #22c55e;
+
+  /* light-mode surfaces, used by html.light rules */
+  --paper: #f6f4ef;
+  --paper-2: #efebe3;
+  --card: #ffffff;
+  --ink: #1c1b22;
+  --muted: #5f5d68;
+  --line: #e4e0d6;
+  --shadow: 0 1px 2px rgb(28 27 34 / 0.04), 0 4px 16px rgb(28 27 34 / 0.06);
+}
+
+html.light {
+  --teal: #0f766e;
+  --teal-rgb: 15 118 110;
+  --violet: #5b4fd6;
+  --violet-rgb: 91 79 214;
+  --violet-2: #6d3fb0;
+  --coral: #c2410c;
+  --coral-rgb: 194 65 12;
+  --green: #15803d;
+}
+
 @layer base {
   html {
     @apply scroll-smooth;
@@ -16,8 +49,10 @@
     @apply bg-dark-900 text-dark-200 transition-colors duration-300;
   }
 
-  html.light {
-    @apply bg-white text-dark-900;
+  html.light,
+  html.light body {
+    background: var(--paper);
+    color: var(--ink);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -25,7 +60,7 @@
   }
 
   html.light h1, html.light h2, html.light h3, html.light h4, html.light h5, html.light h6 {
-    @apply text-dark-900;
+    color: var(--ink);
   }
 
   a {
@@ -63,7 +98,9 @@
   }
 
   html.light .card {
-    @apply bg-white border-dark-100;
+    background: var(--card);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
   }
 
   .card:hover {
@@ -106,7 +143,7 @@
 }
 
 html.light ::-webkit-scrollbar-track {
-  @apply bg-dark-100;
+  background: var(--paper-2);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -137,4 +174,15 @@ html.light ::-webkit-scrollbar-track {
     transparent 100%
   );
   background-size: 1000px 100%;
+}
+
+/* Code blocks: Shiki renders both themes as variables (astro.config.mjs) */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-dark);
+}
+
+html.light .astro-code,
+html.light .astro-code span {
+  color: var(--shiki-light);
 }

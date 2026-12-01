@@ -1,5 +1,6 @@
 ---
 // Scroll Story Hero - No generic "welcome to my portfolio" nonsense
+import Badges from './Badges.astro';
 ---
 
 <section class="hero-container">
@@ -39,6 +40,9 @@
             <span class="role-text">Automator by heart</span>
           </div>
         </div>
+        <div class="badges-col">
+          <Badges />
+        </div>
       </div>
     </div>
   </div>
@@ -53,47 +57,8 @@
         </p>
         <p class="small-text">
           DevOps by day. Hacker by night.<br/>
-          I turn coffee into pipelines and curiosity into exploits.
+          I turn ideas into pipelines and curiosity into exploits.
         </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section 4: The Business -->
-  <div class="story-section business-section">
-    <div class="content-wrapper">
-      <div class="business-content">
-        <div class="business-header">
-          <span class="business-label">Beyond Code</span>
-          <h2 class="business-title">I Build Infrastructure You <span class="own-text">Own</span></h2>
-        </div>
-
-        <div class="business-services">
-          <div class="business-service">
-            <span class="service-icon">&#x1F3E2;</span>
-            <span class="service-name">Private Cloud</span>
-          </div>
-          <div class="business-service">
-            <span class="service-icon">&#x2699;</span>
-            <span class="service-name">DevSecOps</span>
-          </div>
-          <div class="business-service">
-            <span class="service-icon">&#x1F6E1;</span>
-            <span class="service-name">Security</span>
-          </div>
-        </div>
-
-        <p class="business-pitch">
-          Stop renting your data to Big Tech.<br/>
-          Sovereign infrastructure for UAE businesses.
-        </p>
-
-        <a href="/services" class="btn-services">
-          <span>Explore Services</span>
-          <svg viewBox="0 0 24 24" class="arrow-icon">
-            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/>
-          </svg>
-        </a>
       </div>
     </div>
   </div>
@@ -159,12 +124,12 @@
   }
 
   .line-1 {
-    color: #ff6b6b;
+    color: var(--coral);
     animation: glitch-1 3s infinite;
   }
 
   .line-2 {
-    color: #4ecdc4;
+    color: var(--teal);
     animation: glitch-2 3s infinite;
     animation-delay: 0.5s;
   }
@@ -199,7 +164,7 @@
   .scroll-line {
     width: 1px;
     height: 60px;
-    background: linear-gradient(to bottom, #4ecdc4, transparent);
+    background: linear-gradient(to bottom, var(--teal), transparent);
     animation: scroll-pulse 2s ease-in-out infinite;
   }
 
@@ -218,6 +183,19 @@
     gap: 4rem;
   }
 
+  @media (min-width: 1024px) {
+    .identity-reveal {
+      grid-template-columns: auto minmax(260px, 1fr);
+      column-gap: 5rem;
+    }
+
+    .badges-col {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+  }
+
   .name-block .label {
     font-size: 0.875rem;
     color: #666;
@@ -230,7 +208,7 @@
   .name-block .name {
     font-size: clamp(4rem, 15vw, 12rem);
     font-weight: 900;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 50%, #f093fb 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -289,7 +267,7 @@
   }
 
   .highlight {
-    color: #4ecdc4;
+    color: var(--teal);
     font-weight: 600;
     position: relative;
   }
@@ -301,7 +279,7 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: #4ecdc4;
+    background: var(--teal);
     transform: scaleX(0);
     animation: underline-grow 1s ease forwards 1s;
   }
@@ -314,122 +292,6 @@
     font-size: 1.125rem;
     color: #666;
     line-height: 1.8;
-  }
-
-  /* Section 4: Business */
-  .business-section {
-    background: linear-gradient(180deg, #1a1a2e 0%, #0d0d12 100%);
-  }
-
-  .business-content {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .business-header {
-    margin-bottom: 2rem;
-  }
-
-  .business-label {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #4ecdc4;
-    padding: 0.5rem 1rem;
-    background: rgba(78, 205, 196, 0.1);
-    border-radius: 9999px;
-    margin-bottom: 1rem;
-  }
-
-  .business-title {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    font-weight: 800;
-    line-height: 1.2;
-  }
-
-  .own-text {
-    background: linear-gradient(135deg, #667eea 0%, #4ecdc4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .business-services {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin: 2rem 0;
-    flex-wrap: wrap;
-  }
-
-  .business-service {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    min-width: 140px;
-    transition: all 0.3s ease;
-  }
-
-  .business-service:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(78, 205, 196, 0.3);
-    transform: translateY(-3px);
-  }
-
-  .business-service .service-icon {
-    font-size: 2rem;
-  }
-
-  .business-service .service-name {
-    font-size: 0.875rem;
-    color: #888;
-    font-weight: 500;
-  }
-
-  .business-pitch {
-    font-size: 1.125rem;
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-  }
-
-  .btn-services {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 2rem;
-    background: transparent;
-    color: #4ecdc4;
-    font-size: 1rem;
-    font-weight: 600;
-    border: 2px solid #4ecdc4;
-    border-radius: 9999px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-
-  .btn-services:hover {
-    background: rgba(78, 205, 196, 0.1);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 40px rgba(78, 205, 196, 0.2);
-  }
-
-  .btn-services .arrow-icon {
-    width: 20px;
-    height: 20px;
-    transition: transform 0.3s ease;
-  }
-
-  .btn-services:hover .arrow-icon {
-    transform: translateX(5px);
   }
 
   /* Section 5: Invite */
@@ -466,7 +328,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 100%);
     color: white;
     font-size: 1.125rem;
     font-weight: 600;
@@ -477,7 +339,7 @@
 
   .btn-explore:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 10px 40px rgb(var(--violet-rgb) / 0.4);
   }
 
   .btn-explore .arrow-icon {
@@ -498,7 +360,7 @@
   }
 
   .btn-story:hover {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   /* Responsive */
@@ -527,58 +389,41 @@
 
   /* Light mode adjustments */
   :global(html.light) .hero-container {
-    background: #fafafa;
+    background: var(--paper);
   }
 
   :global(html.light) .hook-section {
-    background: linear-gradient(135deg, #ffffff 0%, #f0f0f5 50%, #ffffff 100%);
+    background: linear-gradient(135deg, var(--paper) 0%, var(--paper-2) 50%, var(--paper) 100%);
   }
 
   :global(html.light) .identity-section {
-    background: #f5f5f7;
+    background: var(--paper);
   }
 
   :global(html.light) .philosophy-section {
-    background: linear-gradient(180deg, #f5f5f7 0%, #e8e8ed 100%);
+    background: var(--paper-2);
   }
 
   :global(html.light) .invite-section {
-    background: radial-gradient(ellipse at center, #e8e8ed 0%, #fafafa 70%);
+    background: radial-gradient(ellipse at center, var(--paper-2) 0%, var(--paper) 70%);
   }
 
   :global(html.light) .big-quote {
-    color: #333;
+    color: var(--ink);
   }
 
   :global(html.light) .small-text,
   :global(html.light) .invite-text,
   :global(html.light) .role {
-    color: #666;
+    color: var(--muted);
   }
 
   :global(html.light) .invite-title {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .scroll-hint {
-    color: #999;
-  }
-
-  :global(html.light) .business-section {
-    background: linear-gradient(180deg, #e8e8ed 0%, #f5f5f7 100%);
-  }
-
-  :global(html.light) .business-service {
-    background: rgba(0, 0, 0, 0.02);
-    border-color: rgba(0, 0, 0, 0.05);
-  }
-
-  :global(html.light) .business-service:hover {
-    background: rgba(0, 0, 0, 0.04);
-  }
-
-  :global(html.light) .business-pitch {
-    color: #666;
+    color: var(--muted);
   }
 </style>
 

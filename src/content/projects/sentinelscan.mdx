@@ -1,0 +1,34 @@
+---
+title: SentinelScan
+description: A self-hosted web UI around OWASP ZAP. Run DAST scans, track findings over time and hand out clean PDF reports.
+category: security
+tags: [Python, Flask, OWASP ZAP, Docker, DAST]
+github: https://github.com/kannan983/sentinelscan
+date: 2026-04-15
+---
+
+## The Problem
+
+OWASP ZAP is a great scanner, but its raw output isn't something you can hand to a manager or a dev team. And running scans by hand doesn't scale once you're looking after more than a couple of applications.
+
+## What It Does
+
+SentinelScan puts a web interface in front of ZAP. You group targets into projects, pick a scan type, watch progress live in the browser, and get two PDF reports at the end: an executive summary for people who want the headline, and detailed findings for the people who have to fix them.
+
+Over time it shows trends too: which risks are growing, which vulnerabilities keep coming back.
+
+## Key Features
+
+- Baseline (passive), full (active) and API scans from an OpenAPI spec
+- Scans behind a login: Basic auth, bearer tokens or form login
+- Branded PDF reports, with company name, logo and wording set from the UI
+- Vulnerability trends and risk breakdowns across projects
+- Everything runs in Docker Compose: ZAP plus the web app
+
+## Tech Stack
+
+- **Python** with Flask and SQLite
+- **OWASP ZAP** driven through its REST API
+- **Docker Compose** for one-command setup
+
+Built for internal use, on systems you're authorised to test.

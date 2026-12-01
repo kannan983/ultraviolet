@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://kannan.sh',
   integrations: [
-    vue({ appEntrypoint: '/src/pages/_app.ts' }),
+    vue(),
     mdx(),
     tailwind({
       applyBaseStyles: false,
@@ -15,6 +15,13 @@ export default defineConfig({
     sitemap(),
   ],
   output: 'static',
+  markdown: {
+    // both themes rendered as CSS variables; global.css picks one per site theme
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
+    },
+  },
   vite: {
     ssr: {
       external: ['gsap'],

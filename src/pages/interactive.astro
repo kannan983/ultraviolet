@@ -182,7 +182,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
           <span class="coming-status">wip</span>
         </div>
       </div>
-      <p class="coming-hint">// more experiments brewing... check back after my next 2am session</p>
+      <p class="coming-hint">// more experiments brewing... check back soon</p>
     </section>
 
     <!-- Fun Footer -->
@@ -190,7 +190,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
       <div class="footer-terminal">
         <p class="footer-output">--- playground stats ---</p>
         <p class="footer-stats">tools loaded: 4 | bugs found: 0 (probably) | fun had: maximum</p>
-        <p class="footer-note">// built these at 2am, use at your own risk</p>
+        <p class="footer-note">// experimental, use at your own risk</p>
       </div>
     </section>
   </main>
@@ -218,11 +218,11 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .prompt-path {
-    color: #667eea;
+    color: var(--violet);
   }
 
   .prompt-symbol {
-    color: #4ecdc4;
+    color: var(--teal);
   }
 
   .prompt-command {
@@ -230,7 +230,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .cursor {
-    color: #4ecdc4;
+    color: var(--teal);
     animation: blink 1s step-end infinite;
   }
 
@@ -254,8 +254,8 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .shell-card {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border: 1px solid rgb(var(--violet-rgb) / 0.3);
     border-radius: 12px;
     padding: 1rem 1.5rem;
   }
@@ -273,7 +273,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .shell-title {
-    color: #667eea;
+    color: var(--violet);
     font-weight: 600;
   }
 
@@ -294,7 +294,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .section-prompt {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-right: 0.5rem;
   }
 
@@ -324,7 +324,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .tool-card:hover {
-    border-color: rgba(78, 205, 196, 0.3);
+    border-color: rgb(var(--teal-rgb) / 0.3);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
 
@@ -364,8 +364,8 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.625rem;
     padding: 0.25rem 0.5rem;
-    background: rgba(78, 205, 196, 0.2);
-    color: #4ecdc4;
+    background: rgb(var(--teal-rgb) / 0.2);
+    color: var(--teal);
     border-radius: 4px;
     text-transform: uppercase;
   }
@@ -408,8 +408,8 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
 
   .tool-input:focus,
   .tool-textarea:focus {
-    border-color: rgba(78, 205, 196, 0.5);
-    box-shadow: 0 0 0 2px rgba(78, 205, 196, 0.1);
+    border-color: rgb(var(--teal-rgb) / 0.5);
+    box-shadow: 0 0 0 2px rgb(var(--teal-rgb) / 0.1);
   }
 
   .tool-input::placeholder,
@@ -426,7 +426,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
 
   .tool-btn {
     padding: 0.5rem 1rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-2) 100%);
     border: none;
     border-radius: 6px;
     font-family: 'JetBrains Mono', monospace;
@@ -438,7 +438,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
 
   .tool-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 5px 15px rgb(var(--violet-rgb) / 0.3);
   }
 
   .tool-btn.secondary {
@@ -447,8 +447,8 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .tool-btn.secondary:hover {
-    background: rgba(78, 205, 196, 0.1);
-    border-color: rgba(78, 205, 196, 0.3);
+    background: rgb(var(--teal-rgb) / 0.1);
+    border-color: rgb(var(--teal-rgb) / 0.3);
     box-shadow: none;
   }
 
@@ -563,7 +563,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
   }
 
   .footer-output {
-    color: #4ecdc4;
+    color: var(--teal);
     margin-bottom: 0.5rem;
   }
 
@@ -579,49 +579,49 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
 
   /* Light mode */
   :global(html.light) .interactive-page {
-    background: #fafafa;
+    background: var(--paper);
   }
 
   :global(html.light) .tool-card,
   :global(html.light) .theme-wrapper {
-    background: #fff;
-    border-color: #eee;
+    background: var(--card);
+    border-color: var(--line);
   }
 
   :global(html.light) .tool-header {
-    background: #f5f5f5;
-    border-color: #eee;
+    background: var(--paper);
+    border-color: var(--line);
   }
 
   :global(html.light) .tool-name {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .tool-input,
   :global(html.light) .tool-textarea,
   :global(html.light) .tool-output,
   :global(html.light) .tool-output-pre {
-    background: #f5f5f5;
-    border-color: #ddd;
+    background: var(--paper);
+    border-color: var(--line);
   }
 
   :global(html.light) .tool-input,
   :global(html.light) .tool-textarea {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .prompt-command,
   :global(html.light) .section-command {
-    color: #111;
+    color: var(--ink);
   }
 
   :global(html.light) .shell-card {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
   }
 
   :global(html.light) .coming-item {
-    background: #fff;
-    border-color: #ddd;
+    background: var(--card);
+    border-color: var(--line);
   }
 
   /* Responsive */
@@ -640,10 +640,10 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
     if (output) {
       try {
         output.textContent = btoa(input);
-        output.style.color = '#4ecdc4';
+        output.style.color = 'var(--teal)';
       } catch (e) {
         output.textContent = '// error: invalid input for encoding';
-        output.style.color = '#ff6b6b';
+        output.style.color = 'var(--coral)';
       }
     }
   }
@@ -654,10 +654,10 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
     if (output) {
       try {
         output.textContent = atob(input);
-        output.style.color = '#4ecdc4';
+        output.style.color = 'var(--teal)';
       } catch (e) {
         output.textContent = '// error: invalid base64 string';
-        output.style.color = '#ff6b6b';
+        output.style.color = 'var(--coral)';
       }
     }
   }
@@ -669,7 +669,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
     if (output) {
       if (!input) {
         output.textContent = '// error: please enter text to hash';
-        output.style.color = '#ff6b6b';
+        output.style.color = 'var(--coral)';
         return;
       }
 
@@ -687,10 +687,10 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
         const hashArray = Array.from(new Uint8Array(hashBuffer));
         const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         output.textContent = hashHex;
-        output.style.color = '#4ecdc4';
+        output.style.color = 'var(--teal)';
       } catch (e) {
         output.textContent = '// error: hashing failed';
-        output.style.color = '#ff6b6b';
+        output.style.color = 'var(--coral)';
       }
     }
   }
@@ -710,10 +710,10 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
         const payload = JSON.parse(atob(parts[1]));
 
         output.textContent = JSON.stringify({ header, payload }, null, 2);
-        output.style.color = '#4ecdc4';
+        output.style.color = 'var(--teal)';
       } catch (e) {
         output.textContent = '// error: invalid JWT token';
-        output.style.color = '#ff6b6b';
+        output.style.color = 'var(--coral)';
       }
     }
   }
@@ -724,7 +724,7 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
     const output = document.getElementById('url-output');
     if (output) {
       output.textContent = encodeURIComponent(input);
-      output.style.color = '#4ecdc4';
+      output.style.color = 'var(--teal)';
     }
   }
 
@@ -734,10 +734,10 @@ import ThemePreview from '@components/interactive/ThemePreview.vue';
     if (output) {
       try {
         output.textContent = decodeURIComponent(input);
-        output.style.color = '#4ecdc4';
+        output.style.color = 'var(--teal)';
       } catch (e) {
         output.textContent = '// error: invalid URL encoding';
-        output.style.color = '#ff6b6b';
+        output.style.color = 'var(--coral)';
       }
     }
   }

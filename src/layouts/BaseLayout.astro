@@ -53,6 +53,13 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
 
     <!-- RSS Feed -->
     <link rel="alternate" type="application/rss+xml" title="Kannan's Blog" href="/rss.xml" />
+
+    <!-- Apply saved theme before first paint (inline = runs before the theme toggle hydrates, no flash) -->
+    <script is:inline>
+      if ((localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    </script>
   </head>
   <body>
     <Header />
@@ -62,17 +69,7 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
     <Footer />
 
     <script>
-      // Theme toggle functionality
-      const theme = localStorage.getItem('theme') ||
-                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      if (theme === 'light') {
-        document.documentElement.classList.add('light');
-      } else {
-        document.documentElement.classList.remove('light');
-      }
-
-      // Listen for changes
+      // Save and apply theme changes from the toggle
       document.addEventListener('theme-changed', (e: any) => {
         localStorage.setItem('theme', e.detail.theme);
         if (e.detail.theme === 'light') {
@@ -95,7 +92,7 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
 %c You're looking at the source? I like you already.
 %c Type 'hire()' in the console for a surprise.
 %c
-%c Built with: Astro + Vue + midnight caffeine
+%c Built with: Astro + Vue + curiosity
 %c Secret: Try the Konami code on any page ;)
       `,
         'color: #4ecdc4; font-weight: bold;',
@@ -151,7 +148,7 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
 >
 > "The best way to predict the future
 >  is to break it first."
->        - probably me at 2am
+>        - probably me
 >
 > Press any key to return...
             </pre>

@@ -1,0 +1,35 @@
+---
+title: Pangea
+description: A fast SSH and SFTP client for the terminal. Hosts, tabs, file transfer and encrypted backups in one small binary.
+category: devops
+image: /images/projects/pangea/hero.png
+tags: [Go, SSH, SFTP, TUI]
+github: https://github.com/kannan983/pangea
+date: 2026-10-10
+---
+
+## The Problem
+
+Desktop SSH managers are comfortable. They're also heavy: hundreds of MB of RAM, an Electron shell, and more and more often a subscription. I wanted the comfort without the weight, in the place I already work: the terminal.
+
+## What It Does
+
+Pangea is "one island for all your servers". A host list with health checks, sessions in tabs, and a two-pane SFTP browser with drag and drop. All of it runs in about 25 MB of memory with three sessions open, from a single ~8 MB file.
+
+The part I like most is server-to-server copy. Point one SFTP pane at a build server and the other at an app server, drag a file across, and Pangea streams it between them, even when the two servers can't reach each other directly.
+
+![Copying files between two servers in Pangea](/images/projects/pangea/sftp.png)
+
+## Key Features
+
+- Modes like *Office* and *Personal*, each with its own hosts
+- Background health checks: green, amber or red per host, with latency
+- Tabs and split panes with full terminal support (vim, htop, tmux)
+- SFTP with progress, transfer history and safe overwrite handling
+- Host keys verified, passwords encrypted with the key kept in your OS keyring
+- One encrypted backup file to move everything to a new machine
+
+## Tech Stack
+
+- **Go**, pure Go so it cross-compiles to Linux, macOS and Windows
+- XChaCha20-Poly1305 for saved credentials
